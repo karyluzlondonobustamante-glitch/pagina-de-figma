@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URBANSPORT - Tienda de Artículos Deportivos</title>
+    <meta name="description" content="Los mejores productos deportivos - Nike, Adidas, Puma y más">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.294.0/font/lucide.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <h1>URBANSPORT</h1>
+            </div>
+            
+            <nav class="desktop-nav">
+                <a href="#home" class="nav-link active" data-page="home">Inicio</a>
+                <a href="#catalogo" class="nav-link" data-page="catalogo">Catálogo</a>
+                <a href="#catalogo-hombre" class="nav-link" data-page="catalogo" data-filter="hombre">Hombre</a>
+                <a href="#catalogo-mujer" class="nav-link" data-page="catalogo" data-filter="mujer">Mujer</a>
+                <a href="#ofertas" class="nav-link" data-page="catalogo" data-filter="ofertas">Ofertas</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="cart-button" id="cart-button">
+                    <i data-lucide="shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <button class="mobile-menu-button" id="mobile-menu-button">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="#home" class="mobile-nav-link" data-page="home">Inicio</a>
+            <a href="#catalogo" class="mobile-nav-link" data-page="catalogo">Catálogo</a>
+            <a href="#catalogo-hombre" class="mobile-nav-link" data-page="catalogo" data-filter="hombre">Hombre</a>
+            <a href="#catalogo-mujer" class="mobile-nav-link" data-page="catalogo" data-filter="mujer">Mujer</a>
+            <a href="#ofertas" class="mobile-nav-link" data-page="catalogo" data-filter="ofertas">Ofertas</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Home Page -->
+        <div id="home-page" class="page active">
+            <!-- Hero Slider -->
+            <section class="hero-slider">
+                <div class="slider-container" id="hero-slider">
+                    <div class="slide active">
+                        <div class="slide-content">
+                            <h2>Nueva Colección Running</h2>
+                            <p>Descubre las últimas zapatillas para correr</p>
+                            <button class="btn btn-primary" onclick="navigateToPage('catalogo', 'calzado')">Ver Colección</button>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-content">
+                            <h2>Ofertas Especiales</h2>
+                            <p>Hasta 50% de descuento en productos seleccionados</p>
+                            <button class="btn btn-accent" onclick="navigateToPage('catalogo', 'ofertas')">Ver Ofertas</button>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-content">
+                            <h2>Equipamiento Profesional</h2>
+                            <p>Todo lo que necesitas para tu entrenamiento</p>
+                            <button class="btn btn-primary" onclick="navigateToPage('catalogo', 'all')">Comprar Ahora</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-dots" id="slider-dots"></div>
+            </section>
+
+            <!-- Categories Grid -->
+            <section class="categories-section">
+                <div class="container">
+                    <h2 class="section-title">Compra por Categoría</h2>
+                    <div class="categories-grid">
+                        <div class="category-card" onclick="navigateToPage('catalogo', 'hombre')">
+                            <div class="category-image">
+                                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=400&fit=crop" alt="Hombre">
+                            </div>
+                            <h3>Hombre</h3>
+                        </div>
+                        <div class="category-card" onclick="navigateToPage('catalogo', 'mujer')">
+                            <div class="category-image">
+                                <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=600&h=400&fit=crop" alt="Mujer">
+                            </div>
+                            <h3>Mujer</h3>
+                        </div>
+                        <div class="category-card" onclick="navigateToPage('catalogo', 'calzado')">
+                            <div class="category-image">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&h=400&fit=crop" alt="Calzado">
+                            </div>
+                            <h3>Calzado</h3>
+                        </div>
+                        <div class="category-card" onclick="navigateToPage('catalogo', 'accesorios')">
+                            <div class="category-image">
+                                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&h=400&fit=crop" alt="Accesorios">
+                            </div>
+                            <h3>Accesorios</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Products -->
+            <section class="featured-section">
+                <div class="container">
+                    <h2 class="section-title">Productos Destacados</h2>
+                    <div class="products-grid" id="featured-products"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Catalog Page -->
+        <div id="catalogo-page" class="page">
+            <div class="container">
+                <div class="catalog-layout">
+                    <!-- Filters Sidebar -->
+                    <aside class="filters-sidebar" id="filters-sidebar">
+                        <div class="filters-header">
+                            <h3>Filtros</h3>
+                            <button class="btn-text" onclick="clearFilters()">Limpiar</button>
+                        </div>
+
+                        <!-- Search -->
+                        <div class="filter-group">
+                            <label>Buscar</label>
+                            <input type="text" id="search-input" placeholder="Buscar productos..." class="search-input">
+                        </div>
+
+                        <!-- Category -->
+                        <div class="filter-group">
+                            <label>Categoría</label>
+                            <select id="category-filter" class="filter-select">
+                                <option value="all">Todos</option>
+                                <option value="hombre">Hombre</option>
+                                <option value="mujer">Mujer</option>
+                                <option value="unisex">Unisex</option>
+                            </select>
+                        </div>
+
+                        <!-- Type -->
+                        <div class="filter-group">
+                            <label>Tipo</label>
+                            <select id="type-filter" class="filter-select">
+                                <option value="all">Todos</option>
+                                <option value="calzado">Calzado</option>
+                                <option value="ropa">Ropa</option>
+                                <option value="accesorios">Accesorios</option>
+                            </select>
+                        </div>
+
+                        <!-- Brands -->
+                        <div class="filter-group">
+                            <label>Marcas</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="brand-filter" value="Nike"> Nike
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="brand-filter" value="Adidas"> Adidas
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="brand-filter" value="Puma"> Puma
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="brand-filter" value="Under Armour"> Under Armour
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="brand-filter" value="Reebok"> Reebok
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="brand-filter" value="New Balance"> New Balance
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Price Range -->
+                        <div class="filter-group">
+                            <label>Precio</label>
+                            <div class="price-range">
+                                <input type="range" id="price-min" min="0" max="300000" value="0" step="10000">
+                                <input type="range" id="price-max" min="0" max="300000" value="300000" step="10000">
+                                <div class="price-labels">
+                                    <span id="price-min-label">$0</span>
+                                    <span id="price-max-label">$300.000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Only Deals -->
+                        <div class="filter-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="deals-filter"> Solo Ofertas
+                            </label>
+                        </div>
+                    </aside>
+
+                    <!-- Products Grid -->
+                    <div class="catalog-content">
+                        <div class="catalog-header">
+                            <div>
+                                <h2>Catálogo de Productos</h2>
+                                <p id="product-count">Mostrando 0 productos</p>
+                            </div>
+                            <select id="sort-select" class="filter-select">
+                                <option value="recent">Más recientes</option>
+                                <option value="price-asc">Precio: menor a mayor</option>
+                                <option value="price-desc">Precio: mayor a menor</option>
+                                <option value="rating">Mejor valorados</option>
+                            </select>
+                        </div>
+                        <div class="products-grid" id="catalog-products"></div>
+                        <div id="no-results" class="no-results" style="display: none;">
+                            <p>No se encontraron productos con los filtros seleccionados</p>
+                            <button class="btn btn-primary" onclick="clearFilters()">Limpiar Filtros</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Detail Page -->
+        <div id="producto-page" class="page">
+            <div class="container">
+                <button class="btn-back" onclick="navigateToPage('catalogo')">
+                    <i data-lucide="arrow-left"></i> Volver al catálogo
+                </button>
+                <div id="product-detail"></div>
+            </div>
+        </div>
+
+        <!-- Cart Page -->
+        <div id="carrito-page" class="page">
+            <div class="container">
+                <h1>Carrito de Compras</h1>
+                <div id="cart-content"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>URBANSPORT</h3>
+                    <p>Tu tienda de confianza para artículos deportivos de las mejores marcas.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#about">Sobre Nosotros</a></li>
+                        <li><a href="#terms">Términos y Condiciones</a></li>
+                        <li><a href="#privacy">Política de Privacidad</a></li>
+                        <li><a href="#faq">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Ayuda</h4>
+                    <ul>
+                        <li><a href="#shipping">Envíos</a></li>
+                        <li><a href="#returns">Devoluciones</a></li>
+                        <li><a href="#sizes">Guía de Tallas</a></li>
+                        <li><a href="#contact">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Síguenos</h4>
+                    <ul>
+                        <li><a href="#facebook">Facebook</a></li>
+                        <li><a href="#instagram">Instagram</a></li>
+                        <li><a href="#twitter">Twitter</a></li>
+                        <li><a href="#youtube">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 URBANSPORT. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="products.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
